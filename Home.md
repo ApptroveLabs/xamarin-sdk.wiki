@@ -9,6 +9,7 @@ Welcome to the xamarin-sdk wiki!
     * [Events Tracking](#qs-track-events)
     * [Revenue Events Tracking](#qs-track-event-with-currencey)
     * [Pass the custom params in events](#qs-add-custom-parms-event)
+    * [SDK Signing](#qs-sdk-signing)
 * [Proguard Settings](#qs-progaurd-settings)
 
 
@@ -410,8 +411,73 @@ namespace SampleApp
     }
 }
 
+```
+
+
+## <a id="qs-sdk-signing"></a>SDK Signing 
+
+Following below are the steps to retrieve the secretId and secretKey :-
+
+- Login your Trackier Panel and select your application.
+- In the Dashboard, click on the `SDK Integration` option on the left side of panel. 
+- Under on the SDK Integration, click on the Advanced tab. 
+- Under the Advanced tab, you will get the secretId and secretKey.
+
+Please check on the below screenshot
+
+Screenshot[11]
+
+<img width="1000" alt="Screenshot 11" src="https://user-images.githubusercontent.com/16884982/185338826-bcf802d0-c493-4a67-adb3-a9b52bae289e.png">
+
+
+Check below the example code for passing the secretId and secretKey to the SDK
+
+```c#
+
+using System;
+using Android.App;
+using Android.Content;
+using Android.OS;
+using Android.Runtime;
+using Com.Trackier.Sdk;
+using Android.Util;
+
+namespace SampleApp.Resources
+{
+    [Application]
+    public partial class MainApplication : Application
+    {
+        internal static Context ActivityContext { get; private set; }
+        public Context Application { get; private set; }
+
+        public MainApplication(IntPtr handle, JniHandleOwnership transfer) : base(handle, transfer) { }
+
+        public override void OnCreate()
+        {
+            base.OnCreate();
+          
+            try
+            {
+                /* While Initializing the SDK, You need to pass the three parameter in the TrackierSDKConfig.
+                 * In First argument, you need to pass the Trackier SDK api key
+                 * In third argument, you need to pass the environment which can be either "EnvironmentDevelopment", "EnvironmentProduction". */
+                TrackierSDKConfig trackierSDK = new TrackierSDKConfig(ApplicationContext, "0455721b-33c5-4c9f-805e-596d818d910a", "development");
+                trackierSDK.SetAppSecret("xxxx", "xxxxx"); // Pass the secretId and secretKey
+                TrackierSDK.Initialize(trackierSDK);
+            }
+            catch (NullReferenceException e)
+            {
+                String s = e.StackTrace;
+                Log.Debug("logTrackier", "Debug" + s);
+
+            }
+        }
+    }
+}
+
 
 ```
+
 
 ## <a id="qs-progaurd-settings"></a>Proguard Settings 
 
