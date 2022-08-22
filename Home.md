@@ -107,7 +107,7 @@ namespace SampleApp.Resources
                 /* While Initializing the SDK, You need to pass the three parameter in the TrackierSDKConfig.
                  * In First argument, you need to pass the Trackier SDK api key
                  * In third argument, you need to pass the environment which can be either "EnvironmentDevelopment", "EnvironmentProduction". */
-                TrackierSDKConfig trackierSDK = new TrackierSDKConfig(ApplicationContext, "0455721b-33c5-4c9f-805e-596d818d910a", "development");
+                TrackierSDKConfig trackierSDK = new TrackierSDKConfig(ApplicationContext, "0455721b-XXXX-XXXX-805e-5XXXXXd910a", "development");
                 TrackierSDK.Initialize(trackierSDK);
                 TrackierSDK.TrackAsOrganic(true);
 
@@ -122,20 +122,14 @@ namespace SampleApp.Resources
     }
 }
 
-
-```
-
-Depending on whether you build your app for testing or for production, you must set the environment with one of these values:
-```js
-TrackierConfig.EnvironmentDevelopment
-TrackierConfig.EnvironmentProduction
 ```
 
 Check below the screenshot of above code 
 
 Screenshot[1]
 
-<img width="1000" alt="Screenshot 2022-06-29 at 6 46 06 PM" src="https://user-images.githubusercontent.com/16884982/176446477-3f45befe-9439-4214-8a22-adf2ef44399b.png">
+<img width="1000" alt="Screenshot 2022-08-22 at 4 51 37 PM" src="https://user-images.githubusercontent.com/16884982/185909581-74560171-32ee-4e7a-83f2-ee27bfeb0227.png">
+
 
 ### <a id="qs-track-events"></a>Events Tracking
 
