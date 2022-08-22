@@ -76,24 +76,52 @@ using Com.Trackier.Sdk;
 
 ```
 
-In your `App.js` file, add the following code to initialize the Trackier SDK:
+In your `MainApplication.cs` file, add the following code to initialize the Trackier SDK:
 
 ```c#
 
-import { StatusBar } from 'expo-status-bar';
-import React from 'react';
-import { TrackierConfig, TrackierSDK, TrackierEvent } from 'react-native-trackier';
-import { StyleSheet, Text, View, TouchableHighlight } from 'react-native';
+using System;
+using Android.App;
+using Android.Content;
+using Android.OS;
+using Android.Runtime;
+using Com.Trackier.Sdk;
+using Android.Util;
 
-export default function App() {
+namespace SampleApp.Resources
+{
+    [Application]
+    public partial class MainApplication : Application
+    {
+        internal static Context ActivityContext { get; private set; }
+        public Context Application { get; private set; }
 
-/* While Initializing the SDK, You need to pass the three parameter in the TrackierSDKConfig.
- * In First argument, you need to pass the Trackier SDK api key
- * In third argument, you need to pass the environment which can be either "EnvironmentDevelopment", "EnvironmentProduction". */
+        public MainApplication(IntPtr handle, JniHandleOwnership transfer) : base(handle, transfer) { }
 
-  var trackierConfig = new TrackierConfig("xxxx-xx-4505-bc8b-xx", TrackierConfig.EnvironmentDevelopment);
-  TrackierSDK.initialize(trackierConfig);
+        public override void OnCreate()
+        {
+            base.OnCreate();
+          
+            try
+            {
+                /* While Initializing the SDK, You need to pass the three parameter in the TrackierSDKConfig.
+                 * In First argument, you need to pass the Trackier SDK api key
+                 * In third argument, you need to pass the environment which can be either "EnvironmentDevelopment", "EnvironmentProduction". */
+                TrackierSDKConfig trackierSDK = new TrackierSDKConfig(ApplicationContext, "0455721b-33c5-4c9f-805e-596d818d910a", "development");
+                TrackierSDK.Initialize(trackierSDK);
+                TrackierSDK.TrackAsOrganic(true);
+
+            }
+            catch (NullReferenceException e)
+            {
+                String s = e.StackTrace;
+                Log.Debug("logTrackier", "Debug" + s);
+
+            }
+        }
+    }
 }
+
 
 ```
 
