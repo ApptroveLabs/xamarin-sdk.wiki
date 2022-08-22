@@ -32,7 +32,13 @@ To Embed Tarckier SDK manually to the project
 * Go to .Net Assembly tab and click on Browse… button
 * Locate trackier_xamarin_sdk.dll and chose it.
 
-After the above process, you need to add the below packages in your project 
+Please check the below screenshot 
+
+Screenshot[1]
+
+<img width="1000" alt="Screenshot 2022-08-22 at 4 33 19 PM" src="https://user-images.githubusercontent.com/16884982/185906307-7c65a830-fb10-44ac-bbbc-75444c1a4702.png">
+
+After the above process, you need to add the below `packages` in your project.
 
 * Square.Moshi.Adapters
 * Square.Moshi.Kotlin 
@@ -40,6 +46,19 @@ After the above process, you need to add the below packages in your project
 * Xamarin.AndroidX.Work.Work.Runtime.Ktx
 * Xamarin.GooglePlayServices.Ads.ldentifier
 * Xamarin.Android.Binding.InstallReferrer
+
+For adding the above `packages` to your project follow the below steps
+
+1. Right click on the `packages` and select `Manage NuGet Packages`
+2. Search the above packages on the search option.
+3. After finding the package, click on the Add Package
+
+Please check the below screenshot 
+
+Screenshot[2]
+
+<img width="1000" alt="Screenshot 2022-08-22 at 4 27 17 PM" src="https://user-images.githubusercontent.com/16884982/185905789-40c27644-567b-4a0f-af37-867b7b27cda2.png">
+
 
 ### <a id="qs-retrieve-app-token"></a>Retrieve your app token
 
@@ -51,13 +70,14 @@ After the above process, you need to add the below packages in your project
 
 ### <a id="qs-initialize-sdk"></a>SDK integration in app
 
-You should use the following import statement on top of your `.js` file:
+You should use the following import statement on top of your `c#` file:
 ```c#
 using Com.Trackier.Sdk;
 
 ```
 
 In your `App.js` file, add the following code to initialize the Trackier SDK:
+
 ```c#
 
 import { StatusBar } from 'expo-status-bar';
