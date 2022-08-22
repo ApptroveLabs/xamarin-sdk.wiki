@@ -152,42 +152,49 @@ Screenshot[2]
 
 ```js
 
-import { StatusBar } from 'expo-status-bar';
-import React from 'react';
-import { TrackierConfig, TrackierSDK, TrackierEvent } from 'react-native-trackier';
-import { StyleSheet, Text, View, TouchableHighlight } from 'react-native';
+using Android.App;
+using Android.OS;
+using AndroidX.AppCompat.Widget;
+using AndroidX.AppCompat.App;
+using Com.Trackier.Sdk;
 
-export default function App() {
+namespace SampleApp
+{
+    [Activity(Label = "@string/app_name", Theme = "@style/AppTheme.NoActionBar", MainLauncher = true)]
+    public class MainActivity : AppCompatActivity
+    {
+        protected override void OnCreate(Bundle savedInstanceState)
+        {
+            base.OnCreate(savedInstanceState);
+            Xamarin.Essentials.Platform.Init(this, savedInstanceState);
+            SetContentView(Resource.Layout.activity_main);
+            eventsTracking();
+            Toolbar toolbar = FindViewById<Toolbar>(Resource.Id.toolbar);
+            SetSupportActionBar(toolbar);
+         
+        }
 
-  var trackierConfig = new TrackierConfig("xxxx-xx-4505-bc8b-xx", TrackierConfig.EnvironmentDevelopment);
-  TrackierSDK.initialize(trackierConfig);
+        public void eventsTracking()
+        {
+            //Below are the example of built-in events function calling
+            //The arguments - "TTrackierEvent.PURCHASE" passed in the Trackier event class is Events id.
 
-  function _builtInEvents(){
+            TrackierEvent trackierevents = new TrackierEvent(TrackierEvent.Purchase);
+            trackierevents.Param1 = "XamarinTest1";
+            trackierevents.Param2 = "XamarinTest2";
+            TrackierSDK.SetUserEmail("abc@gmail.com");
+            TrackierSDK.TrackEvent(trackierevents);
+        }
+    }
+}
 
-    //Below are the example of built-in events function calling
-    //The arguments - "TTrackierEvent.PURCHASE" passed in the Trackier event class is Events id.
-
-    var trackierEvent = new TrackierEvent(TrackierEvent.PURCHASE); // Purchase is our in-build events.
-
- /* Below are the function for the adding the extra data,
-    You can add the extra data like login details of user or anything you need.
-    We have 10 params to add data, Below 2 are mentioned */
-
-    trackierEvent.param1 = "XXXXXX";
-    trackierEvent.param2 = "kkkkkkk";
-    trackierEvent.setEventValue("param","value");
-    trackierEvent.setEventValue("param2",2.0);
-    TrackierSDK.trackEvent(trackierEvent);
-  }
-} 
 ```
 
 Also check the example app screenshot of above example
 
 Screenshot[3]
 
-<img width="1000" alt="Screenshot 2022-06-29 at 6 48 18 PM" src="https://user-images.githubusercontent.com/16884982/176446927-c5be2fc2-7bcd-486b-aabc-75df38519f09.png">
-
+<img width="1000" alt="Screenshot 2022-08-22 at 5 10 27 PM" src="https://user-images.githubusercontent.com/16884982/185912933-86e62af9-c0cb-4453-baa8-af04e57a9440.png">
 
 #### **Customs Events** - 
 
@@ -204,41 +211,49 @@ Screenshot[4]
 
 ```js
 
-import { StatusBar } from 'expo-status-bar';
-import React from 'react';
-import { TrackierConfig, TrackierSDK, TrackierEvent } from 'react-native-trackier';
-import { StyleSheet, Text, View, TouchableHighlight } from 'react-native';
+using Android.App;
+using Android.OS;
+using AndroidX.AppCompat.Widget;
+using AndroidX.AppCompat.App;
+using Com.Trackier.Sdk;
 
-export default function App() {
+namespace SampleApp
+{
+    [Activity(Label = "@string/app_name", Theme = "@style/AppTheme.NoActionBar", MainLauncher = true)]
+    public class MainActivity : AppCompatActivity
+    {
+        protected override void OnCreate(Bundle savedInstanceState)
+        {
+            base.OnCreate(savedInstanceState);
+            Xamarin.Essentials.Platform.Init(this, savedInstanceState);
+            SetContentView(Resource.Layout.activity_main);
+            eventsTracking();
+            Toolbar toolbar = FindViewById<Toolbar>(Resource.Id.toolbar);
+            SetSupportActionBar(toolbar);
+         
+        }
 
-  var trackierConfig = new TrackierConfig("xxxx-xx-4505-bc8b-xx", TrackierConfig.EnvironmentDevelopment);
-  TrackierSDK.initialize(trackierConfig);
+        public void eventsTracking()
+        {
+            //Below are the example of built-in events function calling
+            //The arguments - "sEMWSCTXeu" passed in the Trackier event class is Events id for AppOpen
 
-  function _customsEvents(){
-
-    //Below are the example of built-in events function calling
-    //The arguments - "sEMWSCTXeu" passed in the Trackier event class is Events id for AppOpen
-
-    var trackierEvent = new TrackierEvent("sEMWSCTXeu"); // This is customs events event id and the events name is "AppOpen"
-
- /* Below are the function for the adding the extra data,
-    You can add the extra data like login details of user or anything you need.
-    We have 10 params to add data, Below 2 are mentioned */
-
-    trackierEvent.param1 = "XXXXXX";
-    trackierEvent.param2 = "kkkkkkk";
-    trackierEvent.setEventValue("param","value");
-    trackierEvent.setEventValue("param2",2.0);
-    TrackierSDK.trackEvent(trackierEvent);
-  }
+            TrackierEvent trackierevents = new TrackierEvent("sEMWSCTXeu");
+            trackierevents.Param1 = "XamarinTest1";
+            trackierevents.Param2 = "XamarinTest2";
+            TrackierSDK.SetUserEmail("abc@gmail.com");
+            TrackierSDK.TrackEvent(trackierevents);
+        }
+    }
 }
+
 ```
 
 Check below the example screenshot of customs events:-
 
 Screenshots[5]
 
-<img width="1000" alt="Screenshot 2022-06-29 at 6 54 42 PM" src="https://user-images.githubusercontent.com/16884982/176447553-cacc6b0c-ff84-4702-8a22-fd224540a53e.png">
+<img width="1000" alt="Screenshot 2022-08-22 at 5 12 50 PM" src="https://user-images.githubusercontent.com/16884982/185913308-5be46f3e-3e7b-4369-9818-b996b6de1abf.png">
 
 
 ### <a id="qs-track-event-with-currencey"></a>Revenue Event Tracking
@@ -247,36 +262,50 @@ Trackier allow user to pass the revenue data which is generated from the app thr
 
 ```js
     
-import { StatusBar } from 'expo-status-bar';
-import React from 'react';
-import { TrackierConfig, TrackierSDK, TrackierEvent } from 'react-native-trackier';
-import { StyleSheet, Text, View, TouchableHighlight } from 'react-native';
+using Android.App;
+using Android.OS;
+using AndroidX.AppCompat.Widget;
+using AndroidX.AppCompat.App;
+using Com.Trackier.Sdk;
 
-export default function App() {
+namespace SampleApp
+{
+    [Activity(Label = "@string/app_name", Theme = "@style/AppTheme.NoActionBar", MainLauncher = true)]
+    public class MainActivity : AppCompatActivity
+    {
+        protected override void OnCreate(Bundle savedInstanceState)
+        {
+            base.OnCreate(savedInstanceState);
+            Xamarin.Essentials.Platform.Init(this, savedInstanceState);
+            SetContentView(Resource.Layout.activity_main);
+            revenueTracking();
+            Toolbar toolbar = FindViewById<Toolbar>(Resource.Id.toolbar);
+            SetSupportActionBar(toolbar);
+         
+        }
 
-  function _trackRevenueEvent(){
+        public void revenueTracking()
+        {
+            TrackierEvent trackierevents = new TrackierEvent("jYHcuyxWUW");
+            trackierevents.Param1 = "XamarinTest1";
+            trackierevents.Param2 = "XamarinTest2";
+            trackierevents.OrderId = "TestID";
+            trackierevents.Revenue = (Java.Lang.Double)2.0;
+            trackierevents.CouponCode = "TestCoupons";
+            trackierevents.Currency = "INR";
+            TrackierSDK.SetUserEmail("abc@gmail.com");
+            TrackierSDK.TrackEvent(trackierevents);
+        }
+    }
+}
 
-    //Below are the example of inbuilt events function calling
-    //The arguments - "TrackierEvent.PURCHASE" passed in the event class is Events id
-
-    var revenueEvent = new TrackierEvent(TrackierEvent.PURCHASE);
-    revenueEvent.param1 = "XXXXXX";
-    revenueEvent.param2 = "kkkkkkk";
-
-    //Passing the revenue events be like below example
-
-    revenueEvent.revenue = 2.5; //Pass your generated revenue here.
-    revenueEvent.currency = "USD"; //Pass your currency here.
-    revenueEvent.trackEvent(trackierEvent1);
-  }
-} 
 ```
 
 Check below the revenue events calling screenshots.
 
 Screenshot[6]
 
-<img width="1000" alt="Screenshot 2022-06-29 at 6 57 15 PM" src="https://user-images.githubusercontent.com/16884982/176448259-6b8b8525-a423-448e-80c9-80848a69448f.png">
+<img width="1000" alt="Screenshot 2022-08-22 at 5 14 47 PM" src="https://user-images.githubusercontent.com/16884982/185913666-d02c9413-d68d-4c3d-95af-10dff5b67417.png">
 
 
 ### <a id="qs-add-custom-parms-event"></a>Pass the custom params in events
