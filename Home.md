@@ -150,7 +150,7 @@ Screenshot[2]
 
 ### Example code for calling Built-in events
 
-```js
+```c#
 
 using Android.App;
 using Android.OS;
@@ -209,7 +209,7 @@ Screenshot[4]
 
 ### Example code for calling Customs Events.
 
-```js
+```c#
 
 using Android.App;
 using Android.OS;
@@ -260,7 +260,7 @@ Screenshots[5]
 
 Trackier allow user to pass the revenue data which is generated from the app through Revenue events. It is mainly used to keeping record of generating revenue from the app and also you can pass currency as well.
 
-```js
+```c#
     
 using Android.App;
 using Android.OS;
@@ -310,20 +310,51 @@ Screenshot[6]
 
 ### <a id="qs-add-custom-parms-event"></a>Pass the custom params in events
 
-```js
+```c#
 
-  function _customsDataPassing(){
-    //Below are the example of revenue events function calling
-    //The arguments - "sEMWSCTXeu" passed in the event class is Events id for AppOpen.
-    var trackierEvent = new TrackierEvent("sEMWSCTXeu");
+using Android.App;
+using Android.OS;
+using AndroidX.AppCompat.Widget;
+using AndroidX.AppCompat.App;
+using Com.Trackier.Sdk;
+using System.Collections.Generic;
 
-    //Passing the custom params in events be like below example
-    const customData = new Map();
-    customData.set("name", "sanu");
-    customData.set("phone", "81xxxxx84");
-    trackierEvent.ev = customData;
-    TrackierSDK.trackEvent(trackierEvent);
-  }
+namespace SampleApp
+{
+    [Activity(Label = "@string/app_name", Theme = "@style/AppTheme.NoActionBar", MainLauncher = true)]
+    public class MainActivity : AppCompatActivity
+    {
+        protected override void OnCreate(Bundle savedInstanceState)
+        {
+            base.OnCreate(savedInstanceState);
+            Xamarin.Essentials.Platform.Init(this, savedInstanceState);
+            SetContentView(Resource.Layout.activity_main);
+            customsDataPassing();
+            Toolbar toolbar = FindViewById<Toolbar>(Resource.Id.toolbar);
+            SetSupportActionBar(toolbar);
+         
+        }
+
+        public void customsDataPassing()
+        {
+            //Below are the example of revenue events function calling
+            //The arguments - "sEMWSCTXeu" passed in the event class is Events id for AppOpen.
+            TrackierEvent trackierevents = new TrackierEvent("sEMWSCTXeu");
+            trackierevents.Param1 = "XamarinTest1";
+            trackierevents.Param2 = "XamarinTest2";
+            TrackierSDK.SetUserEmail("abc@gmail.com");
+
+            //Passing the custom params in events be like below example
+            var map = new Dictionary<string, string>();
+            map.Add("name", "abc");
+            map.Add("phone", "81xxxxx84");
+            trackierevents.Ev = map;
+            TrackierSDK.TrackEvent(trackierevents);
+        }
+    }
+}
+
+
 ```
 
 - First create a map.
@@ -333,19 +364,55 @@ Screenshot[6]
 
 ### <a id="qs-passing-user-data"></a>Passing User Data to SDK
 
-Trackier allows to pass additional data like Userid, Email to SDK so that same can be correlated to the Trackier Data and logs.
+Trackier allows to pass additional data like Userid, Email, UserName, and UserPhone to SDK so that same can be correlated to the Trackier Data and logs.
 
-Just need to pass the data of User Id, Email Id and other additional data to Trackier SDK function which is mentioned below:-
+Just need to pass the data of User Id, Email Id , UserName, and UserPhone and other additional data to Trackier SDK function which is mentioned below:-
 
 
-```js
+```c#
 
-function _userDetails(){
+using Android.App;
+using Android.OS;
+using AndroidX.AppCompat.Widget;
+using AndroidX.AppCompat.App;
+using Com.Trackier.Sdk;
+using System.Collections.Generic;
 
-    //Passing the UserId and User EmailId Data
-    TrackierSDk.setUserId("XXXXXXXX"); //Pass the UserId values here
-    TrackierSDk.setUserEmail("abc@gmail.com"); //Pass the user email id in the argument.
-  }
+namespace SampleApp
+{
+    [Activity(Label = "@string/app_name", Theme = "@style/AppTheme.NoActionBar", MainLauncher = true)]
+    public class MainActivity : AppCompatActivity
+    {
+        protected override void OnCreate(Bundle savedInstanceState)
+        {
+            base.OnCreate(savedInstanceState);
+            Xamarin.Essentials.Platform.Init(this, savedInstanceState);
+            SetContentView(Resource.Layout.activity_main);
+            userData();
+            Toolbar toolbar = FindViewById<Toolbar>(Resource.Id.toolbar);
+            SetSupportActionBar(toolbar);
+         
+        }
+
+        public void userData()
+        {
+            //Below are the example of revenue events function calling
+            //The arguments - "sEMWSCTXeu" passed in the event class is Events id for AppOpen.
+            TrackierEvent trackierevents = new TrackierEvent(TrackierEvent.Login);
+            trackierevents.Param1 = "XamarinTest1";
+            trackierevents.Param2 = "XamarinTest2";
+
+            //Passing the userData
+            TrackierSDK.SetUserEmail("abc@gmail.com");
+            TrackierSDK.SetUserId("testID");
+            TrackierSDK.SetUserName("testName");
+            TrackierSDK.SetUserPhone("8878XX9877");
+            TrackierSDK.TrackEvent(trackierevents);
+        }
+    }
+}
+
+
 ```
 
 ### For Passing Additional Data
@@ -353,7 +420,7 @@ function _userDetails(){
 Trackier allow for passing the additional user details like UserName, Mobile Number, UserAge, UserGender etc. . You need to first make a hashmap and pass it in setUserAdditionalDetail function. The example are in mentioned below
 
 
-```dart
+```c#
 
   function _userDetails(){
     //Passing the UserId and User EmailId Data 
